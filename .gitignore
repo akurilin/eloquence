@@ -1,0 +1,60 @@
+# Ignore macOS metadata.
+.DS_Store
+.AppleDouble
+._*
+
+# Ignore build products, session logs, evaluation results, and package sources.
+.build/
+build/
+DerivedData/
+SourcePackages/
+*.xcarchive
+*.xcresult
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.hmap
+
+# Keep shared schemes, project files, and Package.resolved in Git.
+# Ignore each developer's Xcode state.
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.xcscmblueprint
+*.moved-aside
+
+# Ignore local configuration and signing credentials.
+Local.xcconfig
+*.local.xcconfig
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.mobileprovision
+*.provisionprofile
+
+# Ignore script caches and diagnostic logs.
+__pycache__/
+*.py[cod]
+.venv/
+*.log
+
+# Keep local research notes, model evaluations, and audio clips out of Git.
+# Audio and transcripts can contain private conversations.
+/research/
+/audio/
+# Also exclude audio saved outside the main collection.
+*.[mM][pP]3
+*.[wW][aA][vV]
+*.[mM]4[aA]
+*.[qQ][tT][aA]
+*.[aA][aA][cC]
+*.[fF][lL][aA][cC]
+*.[aA][iI][fF]
+*.[aA][iI][fF][fF]
+*.[oO][gG][gG]
+*.[oO][pP][uU][sS]
+*.[pP][cC][mM]
+*.[wW][eE][bB][mM]
+*.downiepart/

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eloquence · Clipper</title>
+    <link rel="icon" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/clipper.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Eloquence <small>Clipper</small></h1>
+      <a href="/">Live coaching ↗</a>
+    </header>
+    <main>
+      <p class="intro">
+        Find a conversation. Select a passage. Save an audio clip.
+      </p>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <p id="error" role="alert"></p>
+      <div class="workspace">
+        <aside class="card">
+          <h2>Recordings</h2>
+          <label class="import"
+            >Import audio<input
+              id="import"
+              type="file"
+              accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg"
+              multiple
+          /></label>
+          <p class="hint">Files and clips stay on this computer.</p>
+          <label
+            ><span class="sr-only">Search recordings</span
+            ><input
+              id="recording-search"
+              type="search"
+              placeholder="Search recordings…"
+          /></label>
+          <div id="recordings" class="recording-list"></div>
+        </aside>
+        <section class="card editor" aria-label="Recording editor">
+          <div id="empty" class="empty">
+            <h2>Select a recording</h2>
+            <p>Import an audio file to start.</p>
+          </div>
+          <div id="editor" hidden>
+            <div class="heading">
+              <div>
+                <h2 id="recording-name"></h2>
+                <p id="recording-meta" class="hint"></p>
+              </div>
+              <button id="analyze" class="primary">Analyze speakers</button>
+            </div>
+            <p class="hint">
+              Analyze sends audio to AssemblyAI and uses the paid API. Import
+              alone does not send audio.
+            </p>
+            <p id="analysis-state" role="status"></p>
+            <audio id="player" controls preload="metadata"></audio>
+            <div class="section-heading">
+              <h3>Recording overview</h3>
+              <span id="overview-time" class="hint"></span>
+            </div>
+            <canvas
+              id="overview"
+              height="76"
+              aria-label="Recording waveform. Drag or click to move the time window. Use the left and right arrow keys to move it."
+              tabindex="0"
+            ></canvas>
+            <div class="toolbar">
+              <button id="zoom-out">− Zoom out</button
+              ><button id="zoom-in">+ Zoom in</button
+              ><button id="show-selection">Show selection</button
+              ><label class="pan-label"
+                >Time window<input
+                  id="pan"
+                  type="range"
+                  min="0"
+                  step="0.1"
+                  value="0"
+              /></label>
+            </div>
+            <div class="section-heading">
+              <h3>Speakers</h3>
+              <span id="window-time" class="hint"></span>
+            </div>
+            <p class="hint">
+              Bars show estimated transcript times. Speaker labels can be wrong.
+              Overlap can be missed. Drag below to select audio.
+            </p>
+            <div
+              id="timeline"
+              class="timeline"
+              tabindex="0"
+              role="group"
+              aria-label="Speaker timeline; drag to select. Use arrow keys to move the selection."
+            >
+              <div id="lanes"></div>
+              <div id="selection" class="selection"></div>
+              <div id="playhead" class="playhead"></div>
+            </div>
+            <div id="axis" class="axis"></div>
+            <form id="save-form" class="selection-form">
+              <label
+                >Start (seconds)<input
+                  id="start"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="0"
+                  required /></label
+              ><label
+                >End (seconds)<input
+                  id="end"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="0"
+                  required
+              /></label>
+              <div class="selection-actions">
+                <button id="sixty" type="button">Select 60 seconds</button
+                ><button id="play-selection" type="button">
+                  Play selection</button
+                ><span id="selection-duration" class="hint"></span>
+              </div>
+              <label class="clip-name"
+                >Clip name<input
+                  id="clip-name"
+                  maxlength="160"
+                  placeholder="Conversation passage"
+                  required /></label
+              ><button id="save" class="primary" type="submit">
+                Save clip
+              </button>
+            </form>
+            <div class="section-heading">
+              <h3>Transcript</h3>
+              <label class="follow-label"
+                ><input id="follow-transcript" type="checkbox" checked />Follow
+                transcript</label
+              >
+              <label class="search-label"
+                ><span class="sr-only">Search transcript</span
+                ><input id="search" type="search" placeholder="Search words…"
+              /></label>
+            </div>
+            <div id="transcript" class="transcript"></div>
+          </div>
+        </section>
+      </div>
+      <section class="card library">
+        <div class="section-heading">
+          <h2>Saved clips</h2>
+          <span id="clip-count" class="hint"></span
+          ><label class="search-label"
+            ><span class="sr-only">Search saved clips</span
+            ><input
+              id="clip-search"
+              type="search"
+              placeholder="Search clip names…"
+          /></label>
+        </div>
+        <div id="clips"></div>
+      </section>
+    </main>
+    <script type="module" src="/clipper.js"></script>
+  </body>
+</html>

@@ -1,0 +1,80 @@
+// !$*UTF8*$!
+{ archiveVersion = 1; classes = {}; objectVersion = 56; objects = {
+88585086609BEE124443A4F1 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AssemblyAIStream.swift"; sourceTree = "<group>"; };
+1EEB9AE543BE4087089FC845 = { isa = PBXBuildFile; fileRef = 88585086609BEE124443A4F1; };
+1E821D3A23FCD96D3BB317D7 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Coach.swift"; sourceTree = "<group>"; };
+75401A16275DB056B5CE58B0 = { isa = PBXBuildFile; fileRef = 1E821D3A23FCD96D3BB317D7; };
+DED9F322867E547BB012DE7C = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EloquenceApp.swift"; sourceTree = "<group>"; };
+8D636B1A1AE64FD1FCFCB629 = { isa = PBXBuildFile; fileRef = DED9F322867E547BB012DE7C; };
+F1B878EDCFE4A029880DF9D2 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Haptics.swift"; sourceTree = "<group>"; };
+CE394C9A6E3E214A3B8C4D20 = { isa = PBXBuildFile; fileRef = F1B878EDCFE4A029880DF9D2; };
+A371F759BB402772D08F8CE1 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LanesView.swift"; sourceTree = "<group>"; };
+36FA7D3F4AF07CCC50DD8D61 = { isa = PBXBuildFile; fileRef = A371F759BB402772D08F8CE1; };
+154380F1554417A46C8101D5 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Microphone.swift"; sourceTree = "<group>"; };
+02247140D7BA5787035F0C6B = { isa = PBXBuildFile; fileRef = 154380F1554417A46C8101D5; };
+09E649EA34533BB287B620C2 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PaceView.swift"; sourceTree = "<group>"; };
+CCA35467A10491E7BC0589F7 = { isa = PBXBuildFile; fileRef = 09E649EA34533BB287B620C2; };
+719FB13EB23CF22842E68344 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PrototypeConfig.swift"; sourceTree = "<group>"; };
+35AD9C8D7F23B61F049AEAC5 = { isa = PBXBuildFile; fileRef = 719FB13EB23CF22842E68344; };
+22510062BC76A0451653EEBE = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SessionModel.swift"; sourceTree = "<group>"; };
+11D01E08109847BC94CD1755 = { isa = PBXBuildFile; fileRef = 22510062BC76A0451653EEBE; };
+28AAD1477D5182D66D4B03B3 = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+993A6F0DC816349E9715E5C7 = { isa = PBXBuildFile; fileRef = 28AAD1477D5182D66D4B03B3; };
+45DE2F26C72B326E33B9A262 = { isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "assemblyai-coaching.js"; path = "../tools/speech-inspector/assemblyai-coaching.js"; sourceTree = "<group>"; };
+1738D390BEAD24004110E8A4 = { isa = PBXBuildFile; fileRef = 45DE2F26C72B326E33B9A262; };
+38A007151ABE87CC01A5B6E9 = { isa = PBXFileReference; explicitFileType = wrapper.application; path = Eloquence.app; sourceTree = BUILT_PRODUCTS_DIR; };
+BCE16DD0260827ECF338C787 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (1EEB9AE543BE4087089FC845,75401A16275DB056B5CE58B0,8D636B1A1AE64FD1FCFCB629,CE394C9A6E3E214A3B8C4D20,36FA7D3F4AF07CCC50DD8D61,02247140D7BA5787035F0C6B,CCA35467A10491E7BC0589F7,35AD9C8D7F23B61F049AEAC5,11D01E08109847BC94CD1755,); runOnlyForDeploymentPostprocessing = 0; };
+7561BFB015D8F536760CB671 = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+0189424A5A60FED329FA868E = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (993A6F0DC816349E9715E5C7,1738D390BEAD24004110E8A4,); runOnlyForDeploymentPostprocessing = 0; };
+3A2A88DEEFF3D1D23E496597 = { isa = PBXGroup; path = Eloquence; sourceTree = "<group>"; children = (88585086609BEE124443A4F1,1E821D3A23FCD96D3BB317D7,DED9F322867E547BB012DE7C,F1B878EDCFE4A029880DF9D2,A371F759BB402772D08F8CE1,154380F1554417A46C8101D5,09E649EA34533BB287B620C2,719FB13EB23CF22842E68344,22510062BC76A0451653EEBE,28AAD1477D5182D66D4B03B3,45DE2F26C72B326E33B9A262,); };
+FBDC4F23F93125BBEEAE800C = { isa = PBXGroup; name = Products; sourceTree = "<group>"; children = (38A007151ABE87CC01A5B6E9,); };
+325F10A6957A34D66CB8C0E4 = { isa = PBXGroup; sourceTree = "<group>"; children = (3A2A88DEEFF3D1D23E496597,FBDC4F23F93125BBEEAE800C,); };
+89E1FD6268CC0F221A2BE178 = { isa = XCBuildConfiguration; name = Debug; buildSettings = {
+        SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 26.0; CLANG_ENABLE_MODULES = YES;
+        SWIFT_VERSION = 5.0; SWIFT_STRICT_CONCURRENCY = complete;
+        SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+        DEBUG_INFORMATION_FORMAT = "dwarf";
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+    }; };
+7082CC0B6FC1282FCEABD07A = { isa = XCBuildConfiguration; name = Debug; buildSettings = {
+        PRODUCT_NAME = Eloquence; PRODUCT_BUNDLE_IDENTIFIER = dev.alex.eloquence.prototype;
+        ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+        CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES;
+        INFOPLIST_FILE = Eloquence/Info.plist;
+        INFOPLIST_KEY_CFBundleDisplayName = Eloquence;
+        INFOPLIST_KEY_NSMicrophoneUsageDescription = "Stream your speech to AssemblyAI to measure your speaking pace.";
+        INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+        INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+        TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+        SUPPORTS_MACCATALYST = NO; SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+        CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.1.0;
+        LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+    }; };
+E6DE6C99132752C914FEF632 = { isa = XCBuildConfiguration; name = Release; buildSettings = {
+        SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 26.0; CLANG_ENABLE_MODULES = YES;
+        SWIFT_VERSION = 5.0; SWIFT_STRICT_CONCURRENCY = complete;
+        SWIFT_OPTIMIZATION_LEVEL = "-O";
+        DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+    }; };
+639A7CA24D39909E713B47F7 = { isa = XCBuildConfiguration; name = Release; buildSettings = {
+        PRODUCT_NAME = Eloquence; PRODUCT_BUNDLE_IDENTIFIER = dev.alex.eloquence.prototype;
+        ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+        CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES;
+        INFOPLIST_FILE = Eloquence/Info.plist;
+        INFOPLIST_KEY_CFBundleDisplayName = Eloquence;
+        INFOPLIST_KEY_NSMicrophoneUsageDescription = "Stream your speech to AssemblyAI to measure your speaking pace.";
+        INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+        INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+        TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+        SUPPORTS_MACCATALYST = NO; SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+        CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.1.0;
+        LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+    }; };
+BC7E287B75C6D3E574547D08 = { isa = XCConfigurationList; buildConfigurations = (89E1FD6268CC0F221A2BE178,E6DE6C99132752C914FEF632,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+4FE71F2A87991572F562EAA3 = { isa = XCConfigurationList; buildConfigurations = (7082CC0B6FC1282FCEABD07A,639A7CA24D39909E713B47F7,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+0E8A3AD980EC179856012B7E = { isa = PBXNativeTarget; buildConfigurationList = 4FE71F2A87991572F562EAA3; buildPhases = (BCE16DD0260827ECF338C787,7561BFB015D8F536760CB671,0189424A5A60FED329FA868E,); buildRules = (); dependencies = (); name = Eloquence; productName = Eloquence; productReference = 38A007151ABE87CC01A5B6E9; productType = "com.apple.product-type.application"; };
+98F54143AB4E86B28C3AFEE0 = { isa = PBXProject; attributes = { LastUpgradeCheck = 2700; }; buildConfigurationList = BC7E287B75C6D3E574547D08; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en,Base,); mainGroup = 325F10A6957A34D66CB8C0E4; productRefGroup = FBDC4F23F93125BBEEAE800C; projectDirPath = ""; projectRoot = ""; targets = (0E8A3AD980EC179856012B7E,); };
+}; rootObject = 98F54143AB4E86B28C3AFEE0; }

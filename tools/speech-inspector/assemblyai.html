@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Eloquence Web</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
+    <style>
+      /* Desert light: sky blue for your voice, sand and sun orange for flags, dune shadow for text. */
+      :root {
+        --sky-deep: #2f78b0;
+        --sky: #5298c6;
+        --sky-soft: #8ab8d5;
+        --sky-pale: #e4eff6;
+        --haze: #f4efe6;
+        --horizon: #e6dccb;
+        --horizon-soft: #efe8dc;
+        --white: #ffffff;
+        --field: #fbf8f3;
+        --report-surface: #eee2ce;
+        --report-border: #dcc7a7;
+        --sand: #f3c475;
+        --sand-gold: #ecb35a;
+        --dune: #e49c48;
+        --sun: #d9732a;
+        --ink: #311d12;
+        --ink-soft: #5b4332;
+        --muted: #8a6a4f;
+        --muted-soft: #b9a289;
+        /* Canvas and SVG read these. */
+        --me: #2f78b0;
+        --other: #d2b48a;
+        --track: #f3ece0;
+        --axis: #8a6a4f;
+        --display: "Source Serif 4", "Source Serif Pro", Charter, Georgia, serif;
+        --sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+        --radius: 14px;
+        --lift: 0 18px 40px -22px #2a4a6555, 0 2px 6px -2px #2a4a6522;
+        color-scheme: light;
+        font: 15px/1.5 var(--sans);
+        color: var(--ink);
+        background: var(--haze);
+        accent-color: var(--sky-deep);
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      /* Sky at the top fading into warm haze, like the horizon over the dunes. */
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(180deg, #4b90c1 0, #7aafd2 220px, #b4cfe0 440px, #dfe6e6 680px, #eeebe3 900px, var(--haze) 1200px) no-repeat, var(--haze);
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Film grain, as in a sunlit photograph. */
+      body::before {
+        content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .09; mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      header, main { position: relative; z-index: 1; }
+      /* Dunes close the page, like the bottom of the photo. */
+      body { position: relative; padding-bottom: 170px; }
+      body::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 240px; z-index: 0; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 260' preserveAspectRatio='none'%3E%3Cpath d='M0 120 C180 70 330 60 520 92 C640 112 700 60 820 58 L900 62 C1050 70 1200 110 1440 84 V260 H0Z' fill='%23f6d49a'/%3E%3Cpath d='M0 170 C160 130 300 128 430 150 C560 172 640 120 760 118 C900 116 1000 160 1160 150 C1280 142 1360 120 1440 126 V260 H0Z' fill='%23efbb6c'/%3E%3Cpath d='M0 214 C200 186 380 196 560 220 C720 240 860 200 1040 204 C1220 208 1340 226 1440 214 V260 H0Z' fill='%23e4a050'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat; }
+      ::selection { background: var(--sand); color: var(--ink); }
+
+      header { max-width: 1320px; margin: auto; padding: 40px 32px 8px; display: flex; align-items: center; gap: 18px; }
+      h1 { margin: 0; font: 600 48px/1 var(--display); letter-spacing: -.015em; color: #fff; text-shadow: 0 2px 18px #1d4a7055; }
+      h1 small { font: 600 13px/1 var(--sans); font-style: normal; letter-spacing: .02em; color: #ffffffcc; margin-left: 10px; vertical-align: 8px; text-shadow: none; }
+      .clipper-link { color: white; font-weight: 600; }
+      /* The sun lights while a stream runs. */
+      .on-air { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; color: #ffffffcc; font-size: 13px; font-weight: 500; }
+      .on-air::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #ffffff66; box-shadow: inset 0 0 0 1px #ffffff88; transition: background .3s, box-shadow .3s; }
+      body.is-busy .on-air { color: #fff; }
+      body.is-busy .on-air::before { background: radial-gradient(circle at 35% 35%, #ffe3a3, var(--dune) 60%, var(--sun)); box-shadow: 0 0 0 4px #ffd58a55, 0 0 18px #ffc061; animation: breathe 2.4s ease-in-out infinite; }
+
+      main { max-width: 1320px; margin: auto; padding: 20px 32px 80px; }
+      section { margin-bottom: 28px; }
+      h2 { font: 600 24px/1.2 var(--display); margin: 0 0 14px; color: var(--ink); }
+
+      /* Setup controls float on the sky, like a search bar. */
+      .setup { padding: 22px; border-radius: 22px; background: var(--white); box-shadow: var(--lift); }
+      .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+      label { display: flex; flex-direction: column; gap: 7px; color: var(--muted); font-size: 13px; }
+      input, button, select { font: inherit; }
+      input, select {
+        width: 100%; background: var(--field); color: var(--ink); border: 1px solid var(--horizon); border-radius: 10px; padding: 10px 12px;
+        transition: border-color .15s, box-shadow .15s; font-size: 14px;
+      }
+      select { appearance: none; padding-right: 34px; cursor: pointer;
+        background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+        background-position: calc(100% - 18px) 52%, calc(100% - 13px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+      input:hover, select:hover { border-color: var(--muted-soft); }
+      input:focus, select:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 3px #5298c62e; }
+      input:disabled, select:disabled { opacity: .5; cursor: not-allowed; }
+      input[type="number"] { font-variant-numeric: tabular-nums; }
+      input[type="file"] { padding: 6px; color: var(--muted); cursor: pointer; }
+      input[type="file"]::file-selector-button { font: inherit; font-size: 13px; margin-right: 10px; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--horizon); background: var(--white); color: var(--ink); cursor: pointer; }
+      input[type="checkbox"] { width: 16px; height: 16px; padding: 0; margin: 0; cursor: pointer; }
+      #me-speaker { max-width: 280px; }
+      :focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+
+      button {
+        background: var(--white); color: var(--ink); border: 1px solid var(--horizon); border-radius: 999px; padding: 10px 18px;
+        cursor: pointer; font-weight: 500; font-size: 14px; transition: background .15s, border-color .15s, color .15s, box-shadow .15s;
+      }
+      button:hover:not(:disabled) { border-color: var(--muted-soft); background: var(--field); }
+      button:disabled { opacity: .45; cursor: default; }
+      #start { background: linear-gradient(180deg, #4b93c9, var(--sky-deep)); color: #fff; border-color: #2a6c9f; font-weight: 650; padding: 11px 24px; box-shadow: 0 10px 24px -12px #2f78b0cc, inset 0 1px 0 #ffffff40; }
+      #start:hover:not(:disabled) { background: linear-gradient(180deg, #559dd2, #3582bd); box-shadow: 0 12px 30px -10px #2f78b0dd, inset 0 1px 0 #ffffff40; }
+      #stop:not(:disabled) { border-color: #e49c4899; color: #a2501a; }
+      #stop:hover:not(:disabled) { background: #e49c481f; border-color: var(--dune); }
+
+      .speaker-limit { min-width: 0; display: flex; flex-direction: column; gap: 7px; color: var(--muted); font-size: 13px; }
+      .speaker-buttons { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: var(--field); border: 1px solid var(--horizon); }
+      .speaker-buttons button { flex: 1; padding: 6px 0; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .speaker-buttons button[aria-pressed="true"] { background: var(--sky-deep); color: #fff; font-weight: 650; }
+
+      /* Group / Solo: the one big choice. */
+      .preset-buttons { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: 22px; padding: 5px; border-radius: 999px; background: var(--sky-pale); box-shadow: inset 0 1px 3px #2a4a6522; }
+      .preset-buttons button { min-height: 58px; border: 0; border-radius: 999px; font: 600 22px/1 var(--sans); color: #5f7f98; background: transparent; }
+      .preset-buttons button:hover:not(:disabled) { color: var(--ink); background: transparent; }
+      .preset-buttons button[aria-pressed="true"] { color: var(--ink); background: var(--white); box-shadow: 0 6px 18px -8px #2a4a6566, 0 1px 2px #2a4a6522; }
+      .preset-buttons button[aria-pressed="true"]::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 12px; vertical-align: middle; border-radius: 50%; background: var(--dune); box-shadow: 0 0 8px #ecb35aaa; }
+
+      .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 16px 0 0; }
+      .row label { flex-direction: row; align-items: center; }
+      .row input[type="checkbox"] { width: 16px; }
+      .actions { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--horizon-soft); }
+      #status { margin-left: auto; color: var(--ink-soft); font-weight: 500; font-size: 14px; }
+      .muted { color: var(--muted); }
+      .error { color: #b4441a; white-space: pre-wrap; }
+      #error:empty { display: none; }
+      #error { margin: 14px 0 0; }
+      #reference-list { margin: 8px 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+      #reference-list li { display: flex; align-items: center; gap: 10px; }
+      #file-note, #engine-note { margin: 12px 0 0; font-size: 13px; }
+      audio { max-width: 100%; height: 38px; border-radius: 999px; }
+
+      /* Quiet sections: a hairline and a serif heading instead of another box. */
+      .panel { padding: 26px 0 0; border-top: 1px solid var(--horizon); }
+      canvas { display: block; width: 100%; }
+      .table-wrap { overflow: auto; max-height: 520px; border-radius: var(--radius); border: 1px solid var(--horizon-soft); background: var(--white); box-shadow: 0 10px 30px -24px #5b433255; }
+      table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 13px; }
+      th, td { padding: 12px 14px; border-bottom: 1px solid var(--horizon-soft); text-align: left; vertical-align: top; }
+      td { color: var(--ink-soft); }
+      tr:last-child td { border-bottom: 0; }
+      th { position: sticky; top: 0; z-index: 1; background: #faf6ef; color: var(--muted); font-weight: 500; }
+      th, td:not(.words) { white-space: nowrap; }
+      .words { width: 100%; min-width: 280px; line-height: 1.95; font-size: 14.5px; }
+      .word { display: inline-block; margin: 0 1px; padding: 0 4px; border-radius: 5px; color: var(--muted); line-height: 1.6; }
+      .me { color: var(--ink); box-shadow: inset 0 -1.5px 0 #5298c6aa; }
+      .issue-possible { color: #6b4a12; background: #f3c47538; box-shadow: inset 0 -1.5px 0 var(--sand-gold); }
+      .issue-detected { color: #6e2f0c; background: #e49c482e; box-shadow: inset 0 -1.5px 0 var(--sun); }
+      .legend { display: flex; gap: 18px; align-items: center; font-size: 13px; margin: 0 0 14px; }
+      .legend .word { margin: 0 6px 0 0; }
+
+      /* Session results */
+      .result-module { border-top: 1px solid var(--horizon-soft); padding: 18px 0 6px; }
+      .result-module:first-of-type { border-top: 0; }
+      .result-module p { color: var(--ink-soft); }
+      .result-chart { margin: 14px 0; padding: 14px 16px 10px; border-radius: var(--radius); background: var(--white); border: 1px solid var(--horizon-soft); max-width: 720px; }
+      .result-chart figcaption { font-size: 12px; margin-top: 4px; }
+      .result-module svg { width: 100%; max-width: 680px; overflow: visible; }
+      .result-module svg text { fill: var(--axis); font-family: var(--sans); }
+      .chart-grid { stroke: var(--horizon-soft); }
+      .chart-line { stroke: var(--sky-deep); stroke-width: 2; fill: none; stroke-linejoin: round; }
+      .chart-limit { stroke: var(--sun); fill: none; stroke-dasharray: 4 5; }
+      .chart-dot { fill: var(--sky-deep); }
+      .chart-dot.is-warning { fill: var(--sun); }
+      .result-events { max-height: 220px; overflow: auto; padding-left: 20px; color: var(--ink-soft); font-size: 13px; line-height: 1.7; }
+      .result-events li::marker { color: var(--muted-soft); }
+      .result-module h3 { margin: 6px 0 8px; font: 600 21px/1.25 var(--display); color: var(--ink); }
+      .result-module h4 { margin: 16px 0 6px; font-weight: 600; font-size: 14px; color: var(--ink); }
+
+      /* Coaching cards: white panels on the haze, with a sun lamp. */
+      .coaching-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; align-items: stretch; gap: 16px; }
+      .coaching-card.panel {
+        position: relative; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 20px 20px 16px; border-top: 0;
+        border-radius: 20px; background: var(--white); border: 1px solid var(--horizon-soft);
+        box-shadow: 0 16px 36px -26px #5b433266; overflow: hidden; transition: opacity .2s, border-color .3s, box-shadow .3s;
+      }
+      .coaching-card.panel::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(420px 170px at 0% 0%, #f3c47540, transparent 70%); opacity: 0; transition: opacity .4s; }
+      .coaching-card.panel:has(.is-warning) { border-color: #e49c4899; box-shadow: 0 18px 44px -24px #d9732a77; }
+      .coaching-card.panel:has(.is-warning)::after { opacity: 1; }
+      .coaching-card.panel:has(.coaching-enabled input:not(:checked)) { opacity: .5; }
+      .coaching-heading, .coaching-signal, .coaching-reading, .coaching-limit { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .coaching-heading h2 { margin: 0; font: 600 21px/1.2 var(--display); }
+      .coaching-enabled { flex-direction: row; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; cursor: pointer; }
+      .coaching-enabled input { width: auto; }
+      .coaching-signal { justify-content: flex-start; min-height: 26px; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+      .coaching-light { width: 12px; height: 12px; border-radius: 50%; background: var(--track); box-shadow: inset 0 0 0 1px #d8c8b1; flex: none; transition: background .25s, box-shadow .25s; }
+      .coaching-light.is-warning { background: radial-gradient(circle at 35% 35%, #ffe3a3, var(--dune) 55%, var(--sun)); box-shadow: 0 0 0 4px #ecb35a40, 0 0 16px 2px #f0a54a; animation: breathe 1.6s ease-in-out infinite; }
+      .coaching-reading { font-size: 13px; color: var(--muted); padding: 3px 0; }
+      .coaching-reading strong { font: 650 22px/1.2 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em; white-space: nowrap; }
+      .coaching-card:has(.is-warning) .coaching-signal + .coaching-reading strong { color: var(--sun); }
+      .coaching-limit { flex-direction: row; margin-top: auto; border-top: 1px solid var(--horizon-soft); padding-top: 12px; font-size: 12.5px; color: var(--muted); }
+      .coaching-limit input { width: 76px; padding: 6px 10px; text-align: right; border-radius: 8px; }
+      .coaching-limit + .coaching-limit { margin-top: 8px; border-top: 0; padding-top: 0; }
+      #preset-status { margin-top: -8px; }
+      #identification-controls { display: grid; gap: 4px; margin-bottom: 18px; }
+      #identification-controls p { margin: 6px 0 0; color: var(--ink-soft); }
+      #enrollment-phrase { font: 600 17px/1.4 var(--sans); color: var(--sky-deep); }
+      #identity-status { color: var(--muted); font-size: 13px; }
+      #flag-log { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 13px; line-height: 1.7; max-height: 220px; overflow: auto; font-variant-numeric: tabular-nums; }
+
+      @keyframes breathe { 50% { filter: brightness(1.12); transform: scale(1.08); } }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+      @media (max-width: 960px) { .coaching-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 560px) {
+        .coaching-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+        header { padding: 28px 16px 4px; } main { padding: 16px 16px 60px; }
+        h1 { font-size: 40px; } h1 small { display: none; }
+        .setup { padding: 16px; border-radius: 18px; }
+        .preset-buttons button { font-size: 19px; min-height: 50px; }
+        #status { margin-left: 0; width: 100%; }
+      }
+
+      dialog { width: min(720px, calc(100% - 32px)); border: 0; border-radius: 22px; padding: 26px; color: var(--ink); background: var(--white); box-shadow: 0 40px 100px -30px #1d3a5580; }
+      dialog::backdrop { background: #2f5f8455; backdrop-filter: blur(4px); }
+      dialog .row { justify-content: space-between; margin: 0 0 6px; }
+      dialog h2 { margin: 0; font-size: 26px; }
+      dialog p { font-size: 13px; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 300px; overflow: auto; margin: 0; padding: 14px; border-radius: 12px; background: var(--haze); border: 1px solid var(--horizon-soft); color: var(--ink-soft); font: 12px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+
+      details.panel > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px; font: 600 21px/1.25 var(--display); color: var(--ink); padding-bottom: 6px; }
+      details.panel > summary::-webkit-details-marker { display: none; }
+      details.panel > summary::after { content: ""; width: 8px; height: 8px; margin-left: 4px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(-45deg); transition: transform .2s; }
+      details.panel[open] > summary::after { transform: rotate(45deg) translate(-2px, -2px); }
+      details.panel > summary:hover::after { border-color: var(--sun); }
+      details.panel > p { max-width: 72ch; color: var(--ink-soft); }
+      details.panel { padding-bottom: 8px; }
+      /* A sand background separates the final report from the live readings. */
+      #session-results {
+        margin-top: 48px; padding: clamp(20px, 3vw, 36px); border: 1px solid var(--report-border);
+        border-radius: 24px; background: var(--report-surface);
+        box-shadow: inset 0 1px 0 #ffffff80, 0 18px 44px -32px #5b433266;
+      }
+      #session-results > summary { justify-content: space-between; padding-bottom: 0; }
+      #session-results[open] > summary { padding-bottom: 22px; border-bottom: 1px solid var(--report-border); }
+      .report-heading { display: grid; gap: 8px; font-size: 30px; }
+      .report-label { font: 600 11px/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+      #session-results .result-module { border-color: var(--report-border); }
+      #session-results-body > p:first-child { max-width: 72ch; }
+    </style>
+  </head>
+  <body>
+    <header><h1>Eloquence<small>Web</small></h1><a class="clipper-link" href="/clipper">Clipper</a><span class="on-air" aria-hidden="true">On air</span></header>
+    <main>
+      <section class="setup">
+        <div class="preset-buttons" role="group" aria-label="Coaching preset"><button id="preset-group" type="button" aria-pressed="false">Group</button><button id="preset-solo" type="button" aria-pressed="true">Solo</button></div>
+        <div class="fields">
+          <label>Engine<select id="model"><option value="universal-3-6-pro">Universal 3.6 Pro</option></select></label>
+          <label>Source<select id="source"><option value="microphone">Live audio</option><option value="file">Audio file</option></select></label>
+          <div id="speaker-limit" class="speaker-limit"><span id="max-speakers-label">Maximum speakers (optional)</span><div id="max-speakers" class="speaker-buttons" role="group" aria-labelledby="max-speakers-label" title="Select again to clear."></div></div>
+        </div>
+        <p id="engine-note" class="muted" role="status" hidden></p>
+        <div id="file-fields" class="fields" style="margin-top:16px" hidden>
+          <label>MP3 or WAV<input id="file" type="file" accept="audio/*,.mp3,.wav" /></label>
+          <label>Start (seconds)<input id="start-seconds" type="number" min="0" step="0.1" value="0" /></label>
+          <label>End (seconds, optional)<input id="end-seconds" type="number" min="0" step="0.1" placeholder="End of file" /></label>
+        </div>
+        <div id="preview-fields" class="row" hidden><audio id="preview" controls hidden></audio><label id="replay-fields" hidden><input id="listen" type="checkbox" />Listen during replay</label></div>
+        <p id="file-note" class="muted" hidden>Replay streams the selected audio at playback speed to test live results and delays.</p>
+        <div class="row actions"><button id="start">Start listening</button><button id="stop" disabled>Stop listening</button><button id="download" disabled>Download results</button><button id="session-open">Session details</button><span id="status" role="status">Ready</span></div>
+        <p id="error" class="error" role="alert"></p>
+        <div id="save-notice" class="row" hidden><span id="save-status" class="error" role="alert"></span><button id="save-retry" hidden>Retry save</button></div>
+      </section>
+      <section id="coaching-cards" class="coaching-grid" aria-label="Conversation feedback"></section>
+      <p id="preset-status" class="muted" role="status" hidden></p>
+      <section class="panel"><h2>Flag log</h2><ul id="flag-log" aria-label="Flags, newest first"></ul></section>
+      <section class="panel">
+        <h2 id="timeline-heading">Timeline</h2>
+        <div id="identification-controls" hidden>
+          <div id="reference-clips" hidden>
+            <label>Reference clips (Voxtral)<input id="reference-file" type="file" accept="audio/*" multiple /></label>
+            <ul id="reference-list" aria-label="Reference clips"></ul>
+            <p class="muted">3–15 s of your voice alone per clip. Longer clips are cut to their first 15 s.</p>
+            <p id="reference-error" class="error" role="alert"></p>
+          </div>
+          <label>Me<select id="me-speaker" aria-describedby="identity-status" disabled><option value="">Auto (phrase)</option></select></label>
+          <p>Say: <strong id="enrollment-phrase"></strong></p>
+          <p id="identity-status" role="status">Say the phrase or select your label.</p>
+        </div>
+        <canvas id="timeline" aria-label="Word intervals"></canvas>
+      </section>
+      <section class="panel"><h2>Turns and words</h2><p class="muted legend"><span><span class="word me">word</span>Your voice</span><span><span class="word issue-detected" title="Detected filler or measured limit exceeded.">word</span>Detected</span><span><span class="word issue-possible" title="Possible restart or uncertain speaker identity.">word</span>Possible</span></p><div class="table-wrap"><table><thead><tr><th>Turn</th><th id="state-heading">State</th><th>Time (s)</th><th>Receipt delay (s)</th><th>Words</th></tr></thead><tbody id="turns"></tbody></table></div></section>
+      <details class="panel"><summary>Help</summary>
+        <p>Solo: every word is yours, so capture only your voice. Group: several speakers, and only you are coached. AssemblyAI and Voxtral label speakers; Apple does not.</p>
+        <p>Maximum speakers is optional (AssemblyAI only). Select the same number again to clear it.</p>
+        <p>In Group, select your speaker label or use Auto. After Start, say the phrase above alone.</p>
+        <p>If labels stay pending, repeat the phrase with a few words before and after. Blue words have your selected speaker label. Select your label if identification fails.</p>
+      </details>
+      <details id="session-results" class="panel" hidden><summary><span class="report-heading"><span class="report-label">Session complete</span>Final report</span></summary><div id="session-results-body"></div></details>
+      <dialog id="session-dialog" aria-labelledby="session-heading"><div class="row"><h2 id="session-heading">Session</h2><button id="session-close" autofocus>Close</button></div><p class="muted">Receipt delay is time from the last word end to event receipt. It includes transmission, processing, and turn detection.</p><p id="metrics" class="muted"></p><p id="coaching-progress" class="muted"></p><pre id="session">No session.</pre></dialog>
+    </main>
+    <script type="module" src="/assemblyai.js"></script>
+  </body>
+</html>
