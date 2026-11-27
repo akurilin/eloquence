@@ -6,12 +6,14 @@ iPhone or audio/visual cues on the web—when they speak too fast, use filler
 words, restart sentences, talk in long unbroken stretches, or dominate speaking
 time.
 
-The project is currently focused on validating whether current on-device and
-cloud streaming speech models (transcription, word timings, filler retention,
-and live speaker diarization) are fast and reliable enough for real-time
-coaching.
+The project is still an active **work in progress**. Right now, development is
+focused on nailing the core coaching experience and validating whether current
+on-device and cloud streaming speech models (transcription, word timings, filler
+retention, and live speaker diarization) are fast and reliable enough on **Eloquence Web**.
+The **iOS port is partial and intentionally deferred** until the web experience
+and underlying speech pipeline are solid.
 
-![iOS concept mockup](docs/mockup.png)
+![Eloquence Web prototype](docs/web.jpg)
 
 ## Architecture & repository layout
 
@@ -25,7 +27,7 @@ browser, in Node.js, and on iPhone via `JavaScriptCore`.
 | `tools/apple-stream/` | Local macOS Swift server wrapping Apple's `SpeechTranscriber` behind the streaming protocol |
 | `tools/voxtral_stream.py` | Local WebSocket bridge for Mistral Voxtral Realtime |
 | `tools/replay/` | Headless CLI tools to replay audio files or saved session logs through the coaching engine |
-| `Eloquence/` | **iOS prototype**: SwiftUI app streaming live audio to AssemblyAI with haptic feedback |
+| `Eloquence/` | **iOS prototype (early/incomplete)**: SwiftUI app streaming live audio to AssemblyAI with haptic feedback |
 | `tests/` | Free, deterministic tests for coaching math, speaker identification, and session replay |
 | `eloquence.py` | Single CLI entry point for running the web app, tests, replays, and iOS builds |
 
@@ -60,10 +62,13 @@ Start the local web app:
 ./eloquence.py web
 ```
 
-### 3. Run the iOS prototype
+### 3. Run the iOS prototype (early WIP)
 
-Requires Xcode and an Apple Account (a free Personal Team works, requiring
-reinstall every seven days).
+The iOS app is an early subset of the web experience (full porting is deferred
+until the web implementation is nailed down). Requires Xcode and an Apple
+Account (a free Personal Team works, requiring reinstall every seven days).
+
+![Eventual iOS concept mockup](docs/mockup.png)
 
 1. Sign in under **Xcode > Settings > Accounts**, connect your iPhone, tap
    **Trust**, and enable **Settings > Privacy & Security > Developer Mode**.
