@@ -31,6 +31,11 @@ browser, in Node.js, and on iPhone via `JavaScriptCore`.
 | `tests/` | Free, deterministic tests for coaching math, speaker identification, and session replay |
 | `eloquence.py` | Single CLI entry point for running the web app, tests, replays, and iOS builds |
 
+*Note: The research side of this project—including the audio datasets, model
+benchmarks, and evaluation suites used to validate and tune the coaching
+modules—is intentionally kept outside of Git (in a gitignored `research/`
+directory) because the recordings contain private conversations.*
+
 ## Quick start
 
 Run `./eloquence.py --help` to see all available commands.
